@@ -978,8 +978,26 @@
               head.setAttribute("aria-expanded", "false");
               var m = document.createElement("span");
               m.className = "r-month"; m.textContent = nama;
+              /* Judul accordion ngitung JALMA, lain baris:
+                 iuran + donasi jalma nu sarua dikelompokkeun
+                 jadi 1 nomer (donasi jadi sub-baris di handap
+                 iuran). Lunas + donasi TEU dikelompokkeun —
+                 donasi di bulan Lunas meunang nomer sorangan.
+                 Donasi Kolektif Panen ogé nomer sorangan. */
+              function baseName(n) { return n.replace(/\+?\s*donasi/gi, "").replace(/\s+/g, " ").trim(); }
+              var groups = [];
+              d.rows.forEach(function (row) {
+                var isDon = /donasi/i.test(row.nama) && !(/kolektif/i.test(row.nama) && /panen/i.test(row.nama));
+                var isLun = row.nominal === null;
+                var last = groups[groups.length - 1];
+                if (isDon && !isLun && last && !last.isLunas && baseName(last.main.nama) === baseName(row.nama)) {
+                  last.subs.push(row);
+                } else {
+                  groups.push({ main: row, subs: [], isLunas: isLun });
+                }
+              });
               var s = document.createElement("span");
-              s.className = "r-saldo"; s.textContent = d.rows.length + " orang";
+              s.className = "r-saldo"; s.textContent = groups.length + " orang";
               var chev = document.createElement("span");
               chev.className = "r-chev"; chev.setAttribute("aria-hidden", "true");
               chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
@@ -999,14 +1017,19 @@
               thead.appendChild(thr);
               table.appendChild(thead);
               var tbody = document.createElement("tbody");
-              d.rows.forEach(function (row) {
-                var tr = document.createElement("tr");
-                var tdNo = document.createElement("td"); tdNo.className = "no"; tdNo.textContent = row.no;
-                var tdNama = document.createElement("td"); tdNama.textContent = row.nama;
-                var tdNom = document.createElement("td"); tdNom.className = "nom";
-                tdNom.textContent = (row.nominal === null) ? "Lunas" : rpFull(row.nominal);
-                tr.appendChild(tdNo); tr.appendChild(tdNama); tr.appendChild(tdNom);
-                tbody.appendChild(tr);
+              groups.forEach(function (g, gi) {
+                var rowsToShow = [g.main].concat(g.subs);
+                rowsToShow.forEach(function (row, ri) {
+                  var tr = document.createElement("tr");
+                  var tdNo = document.createElement("td"); tdNo.className = "no";
+                  tdNo.textContent = (ri === 0) ? (gi + 1) : "";
+                  var tdNama = document.createElement("td"); tdNama.textContent = row.nama;
+                  if (ri > 0) tdNama.style.paddingLeft = "18px";
+                  var tdNom = document.createElement("td"); tdNom.className = "nom";
+                  tdNom.textContent = (row.nominal === null) ? "Lunas" : rpFull(row.nominal);
+                  tr.appendChild(tdNo); tr.appendChild(tdNama); tr.appendChild(tdNom);
+                  tbody.appendChild(tr);
+                });
               });
               table.appendChild(tbody);
               detail.appendChild(table);
