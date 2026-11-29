@@ -378,7 +378,7 @@
             <div class="hero-cta">
               <a class="btn btn-gold" href="https://docs.google.com/spreadsheets/d/18tvUlsYDDKFqIQ8cimhBJ4qN0cmLTbvnyRjzbzwC1-U" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-                Buka File Iuran
+                Buka File Iuran (Sheet)
               </a>
               <div class="menu-wrap" id="menuWrap">
                 <button class="btn btn-ghost" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop">
@@ -640,7 +640,7 @@
         <p class="sec-lead">Seluruh pencatatan &mdash; penagihan, rekapan bulanan, detail pengeluaran, dan dana talangan &mdash; ada di satu file Google Sheets yang dapat dilihat oleh siapa pun yang memiliki tautannya.</p>
         <div class="open-grid">
           <ol class="steps">
-            <li><p>Ketuk tombol <strong>&ldquo;Buka File Iuran&rdquo;</strong> di bagian atas halaman ini.</p></li>
+            <li><p>Ketuk tombol <strong>&ldquo;Buka File Iuran (Sheet)&rdquo;</strong> di bagian atas halaman ini.</p></li>
             <li><p>File dapat dibuka langsung lewat browser (Chrome, Safari, dan lain-lain), tetapi tampilan di layar HP kurang lengkap.</p></li>
             <li><p>Agar lebih nyaman dilihat di HP, buka file melalui aplikasi <strong>Google Sheets / Google Spreadsheet</strong> &mdash; unduh aplikasinya lewat tautan di samping bila belum terpasang.</p></li>
           </ol>
@@ -825,7 +825,7 @@
           var statusEl = document.getElementById("kasStatus");
           var url = "https://docs.google.com/spreadsheets/d/18tvUlsYDDKFqIQ8cimhBJ4qN0cmLTbvnyRjzbzwC1-U/gviz/tq?tqx=out:json&sheet=Rekapan%20Bulanan";
           function fail() {
-            if (statusEl) statusEl.textContent = "Saat ini file iuran belum dapat dihubungi, jadi angka di atas adalah potret terakhir yang tercatat (" + KAS.bulan + "). Angka terbaru selalu ada di tab Rekapan Bulanan pada file iuran \u2014 buka lewat tombol \u201CBuka File Iuran\u201D di atas.";
+            if (statusEl) statusEl.textContent = "Saat ini file iuran belum dapat dihubungi, jadi angka di atas adalah potret terakhir yang tercatat (" + KAS.bulan + "). Angka terbaru selalu ada di tab Rekapan Bulanan pada file iuran \u2014 buka lewat tombol \u201CBuka File Iuran (Sheet)\u201D di atas.";
           }
           if (!window.fetch) { fail(); return; }
           var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -993,7 +993,7 @@
                 else { d.count += 1; }
               });
               render(data);
-              if (statusEl) statusEl.textContent = "Ringkasan donasi di atas dibaca langsung dari tab Penagihan pada file iuran — data detail ada di file iuran, buka lewat tombol \u201CBuka File Iuran\u201D di atas.";
+              if (statusEl) statusEl.textContent = "Ringkasan donasi di atas dibaca langsung dari tab Penagihan pada file iuran — data detail ada di file iuran, buka lewat tombol \u201CBuka File Iuran (Sheet)\u201D di atas.";
             })
             .catch(function () { if (timer) clearTimeout(timer); renderEmpty("Belum ada donasi."); });
         })();
