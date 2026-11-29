@@ -1052,15 +1052,20 @@
               shown++;
               var item = document.createElement("div");
               item.className = "r-item";
-              var head = document.createElement("div");
+              var head = document.createElement("button");
+              head.type = "button";
               head.className = "r-head";
+              head.setAttribute("aria-expanded", "false");
               var m = document.createElement("span");
               m.className = "r-month"; m.textContent = "Donasi " + nama;
               head.appendChild(m);
+              var chev = document.createElement("span");
+              chev.className = "r-chev"; chev.setAttribute("aria-hidden", "true");
+              chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+              head.appendChild(chev);
               item.appendChild(head);
               var detail = document.createElement("div");
               detail.className = "r-detail";
-              detail.style.display = "block";
               function kvRow(label, value) {
                 var row = document.createElement("div");
                 row.className = "kv";
@@ -1072,6 +1077,10 @@
               if (d.count > 0) kvRow("Orang Donasi", d.count + " orang Donasi");
               if (d.kolektif) kvRow("Donasi Kolektif Panen", "");
               kvRow("Jumlah", rpFull(d.total));
+              head.addEventListener("click", function () {
+                var open = item.classList.toggle("open");
+                head.setAttribute("aria-expanded", open ? "true" : "false");
+              });
               item.appendChild(detail);
               listEl.appendChild(item);
             });
