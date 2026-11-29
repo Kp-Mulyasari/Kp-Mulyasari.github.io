@@ -217,6 +217,14 @@
       .r-item.off { opacity: .6; }
       .r-status { margin-left: auto; font-size: .88rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
+      /* Daftar pembayaran per bulan */
+      .pay-table { width: 100%; border-collapse: collapse; font-size: .96rem; margin-top: 6px; }
+      .pay-table th, .pay-table td { padding: 8px 4px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
+      .pay-table tr:last-child td { border-bottom: none; }
+      .pay-table th { color: var(--muted); font-size: .85rem; }
+      .pay-table td.no { width: 2.2rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .pay-table td.nom { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+
       /* Calculator */
       .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
       .month-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
@@ -388,6 +396,7 @@
                 <div class="menu-drop" id="menuDrop" role="menu">
                   <a href="#kas" role="menuitem">Keadaan Kas</a>
                   <a href="#donasi" role="menuitem">Donasi</a>
+                  <a href="#pembayaran" role="menuitem">Daftar Pembayaran</a>
                   <a href="#buka-file" role="menuitem">Cara Buka File Iuran (Sheet)</a>
                   <a href="#ketentuan" role="menuitem">Ketentuan</a>
                   <a href="#dana" role="menuitem">Penggunaan Dana</a>
@@ -424,6 +433,7 @@
         <a href="#atas" class="toc-top">&uarr; Atas</a>
         <a href="#kas">Keadaan Kas</a>
         <a href="#donasi">Donasi</a>
+        <a href="#pembayaran">Daftar Pembayaran</a>
         <a href="#buka-file">Cara Buka File Iuran (Sheet)</a>
         <a href="#ketentuan">Ketentuan</a>
         <a href="#dana">Penggunaan Dana</a>
@@ -474,6 +484,18 @@
           </div>
         </div>
         <p class="snapshot-note" id="donasiStatus">Ringkasan donasi dibaca langsung dari tab Penagihan pada file iuran setiap halaman ini dibuka.</p>
+      </section>
+
+      <!-- ================= DAFTAR PEMBAYARAN ================= -->
+      <section id="pembayaran">
+        <h2>Daftar Pembayaran</h2>
+        <p class="sec-lead">Warga yang sudah membayar per bulan. Ketuk bulan untuk melihat nama dan nominalnya. Bulan yang belum ada pembayaran tidak ditampilkan.</p>
+        <div class="r-list" id="payList">
+          <div class="r-item off">
+            <div class="r-head"><span class="r-month">Memuat daftar pembayaran&hellip;</span></div>
+          </div>
+        </div>
+        <p class="snapshot-note" id="payStatus">Daftar pembayaran dibaca langsung dari tab Penagihan pada file iuran setiap halaman ini dibuka.</p>
       </section>
 
       <!-- ================= HITUNG ================= -->
@@ -905,6 +927,8 @@
         (function loadDonasi() {
           var listEl = document.getElementById("donasiList");
           var statusEl = document.getElementById("donasiStatus");
+          var payListEl = document.getElementById("payList");
+          var payStatusEl = document.getElementById("payStatus");
           if (!listEl) return;
           function titleCase(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
           function monthTitle(up) {
@@ -923,6 +947,77 @@
             head.appendChild(m);
             item.appendChild(head);
             listEl.appendChild(item);
+          }
+          function renderPayEmpty(msg) {
+            if (!payListEl) return;
+            payListEl.innerHTML = "";
+            var item = document.createElement("div");
+            item.className = "r-item off";
+            var head = document.createElement("div");
+            head.className = "r-head";
+            var m = document.createElement("span");
+            m.className = "r-month"; m.textContent = msg;
+            head.appendChild(m);
+            item.appendChild(head);
+            payListEl.appendChild(item);
+          }
+          function renderPay(data) {
+            if (!payListEl) return;
+            payListEl.innerHTML = "";
+            var shown = 0;
+            BULAN_LIST.forEach(function (nama) {
+              var d = data[nama];
+              if (!d || !d.rows || d.rows.length === 0) return;
+              shown++;
+              var item = document.createElement("div");
+              item.className = "r-item";
+              var head = document.createElement("button");
+              head.type = "button";
+              head.className = "r-head";
+              head.setAttribute("aria-expanded", "false");
+              var m = document.createElement("span");
+              m.className = "r-month"; m.textContent = nama;
+              var s = document.createElement("span");
+              s.className = "r-saldo"; s.textContent = d.rows.length + " orang";
+              var chev = document.createElement("span");
+              chev.className = "r-chev"; chev.setAttribute("aria-hidden", "true");
+              chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+              head.appendChild(m); head.appendChild(s); head.appendChild(chev);
+              var detail = document.createElement("div");
+              detail.className = "r-detail";
+              var table = document.createElement("table");
+              table.className = "pay-table";
+              var thead = document.createElement("thead");
+              var thr = document.createElement("tr");
+              ["No", "Nama", "Nominal"].forEach(function (t, i) {
+                var th = document.createElement("th");
+                th.textContent = t;
+                if (i === 2) th.style.textAlign = "right";
+                thr.appendChild(th);
+              });
+              thead.appendChild(thr);
+              table.appendChild(thead);
+              var tbody = document.createElement("tbody");
+              d.rows.forEach(function (row) {
+                var tr = document.createElement("tr");
+                var tdNo = document.createElement("td"); tdNo.className = "no"; tdNo.textContent = row.no;
+                var tdNama = document.createElement("td"); tdNama.textContent = row.nama;
+                var tdNom = document.createElement("td"); tdNom.className = "nom";
+                tdNom.textContent = (row.nominal === null) ? "Lunas" : rpFull(row.nominal);
+                tr.appendChild(tdNo); tr.appendChild(tdNama); tr.appendChild(tdNom);
+                tbody.appendChild(tr);
+              });
+              table.appendChild(tbody);
+              detail.appendChild(table);
+              head.addEventListener("click", function () {
+                var open = item.classList.toggle("open");
+                head.setAttribute("aria-expanded", open ? "true" : "false");
+              });
+              item.appendChild(head);
+              item.appendChild(detail);
+              payListEl.appendChild(item);
+            });
+            if (shown === 0) renderPayEmpty("Belum ada pembayaran.");
           }
           function render(data) {
             listEl.innerHTML = "";
@@ -958,7 +1053,7 @@
             });
             if (shown === 0) renderEmpty("Belum ada donasi.");
           }
-          if (!window.fetch) { renderEmpty("Belum ada donasi."); return; }
+          if (!window.fetch) { renderEmpty("Belum ada donasi."); renderPayEmpty("Belum ada pembayaran."); return; }
           var url = "https://docs.google.com/spreadsheets/d/18tvUlsYDDKFqIQ8cimhBJ4qN0cmLTbvnyRjzbzwC1-U/gviz/tq?tqx=out:json&sheet=Penagihan";
           var ctrl = ("AbortController" in window) ? new AbortController() : null;
           var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
@@ -974,7 +1069,7 @@
                  judul bulan, contona "DESEMBER 2026". */
               var current = "November 2026";
               var data = {};
-              function ensure(m) { if (!data[m]) data[m] = { count: 0, total: 0, kolektif: false }; return data[m]; }
+              function ensure(m) { if (!data[m]) data[m] = { count: 0, total: 0, kolektif: false, rows: [], payTotal: 0 }; return data[m]; }
               rows.forEach(function (r) {
                 var a = cell(r, 0);
                 var nama = cell(r, 1);
@@ -984,18 +1079,33 @@
                   if (/^JUMLAH /.test(t)) return;
                 }
                 if (typeof nama !== "string") return;
-                if (!/donasi/i.test(nama)) return;
+                if (/^nama$/i.test(nama.trim())) return;
                 var nominal = cell(r, 2);
                 var amount = (typeof nominal === "number") ? nominal : 0;
+                var isKolektif = /kolektif/i.test(nama) && /panen/i.test(nama);
                 var d = ensure(current);
+                /* Daftar pembayaran: tampilkeun persis siga di
+                   sheet — ngaran jeung nominalna teu dirobah,
+                   kaasup tanda "+Donasi" jeung baris
+                   "Donasi Kolektif Panen". Baris "Lunas" (bayar
+                   sakaligus) ditampilkeun kalawan tulisan Lunas. */
+                if (amount > 0) {
+                  d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: amount });
+                  d.payTotal += amount;
+                } else if (/lunas/i.test(nama)) {
+                  d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: null });
+                }
+                if (!/donasi/i.test(nama)) return;
                 d.total += amount;
-                if (/kolektif/i.test(nama) && /panen/i.test(nama)) { d.kolektif = true; }
+                if (isKolektif) { d.kolektif = true; }
                 else { d.count += 1; }
               });
               render(data);
+              renderPay(data);
               if (statusEl) statusEl.textContent = "Ringkasan donasi di atas dibaca langsung dari tab Penagihan pada file iuran — data detail ada di file iuran, buka lewat tombol \u201CBuka File Iuran (Sheet)\u201D di atas.";
+              if (payStatusEl) payStatusEl.textContent = "Daftar pembayaran di atas dibaca langsung dari tab Penagihan pada file iuran — data detail ada di file iuran, buka lewat tombol \u201CBuka File Iuran (Sheet)\u201D di atas.";
             })
-            .catch(function () { if (timer) clearTimeout(timer); renderEmpty("Belum ada donasi."); });
+            .catch(function () { if (timer) clearTimeout(timer); renderEmpty("Belum ada donasi."); renderPayEmpty("Belum ada pembayaran."); });
         })();
 
         /* Kalkulator iuran sekaligus */
