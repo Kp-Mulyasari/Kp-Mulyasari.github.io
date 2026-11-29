@@ -1080,7 +1080,17 @@
                   if (/^JUMLAH /.test(t)) return;
                 }
                 if (typeof nama !== "string") return;
-                if (/^nama$/i.test(nama.trim())) return;
+                /* gviz TEU ngabalikeun baris judul bulan
+                   ("DESEMBER 2026" jsb.), jadi pindah bulan
+                   dideteksi tina baris header blok salajengna
+                   ("No. | Nama | Nominal"): unggal aya baris
+                   header, bulan ayeuna maju ka bulan hareupna
+                   dina BULAN_LIST. */
+                if (/^nama$/i.test(nama.trim())) {
+                  var mi = BULAN_LIST.indexOf(current);
+                  if (mi >= 0 && mi < BULAN_LIST.length - 1) current = BULAN_LIST[mi + 1];
+                  return;
+                }
                 var nominal = cell(r, 2);
                 var amount = (typeof nominal === "number") ? nominal : 0;
                 var isKolektif = /kolektif/i.test(nama) && /panen/i.test(nama);
