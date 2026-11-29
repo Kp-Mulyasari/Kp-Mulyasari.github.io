@@ -166,7 +166,7 @@
       @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
       /* ---------- Sections ---------- */
-      section { padding: 52px 0 8px; }
+      section { padding: 52px 0 8px; scroll-margin-top: 64px; }
       h2 {
         font-family: "Source Serif 4", Georgia, serif;
         font-size: clamp(1.55rem, 3.6vw, 2.1rem); line-height: 1.2;
@@ -1221,6 +1221,25 @@
             }
           });
         }
+        /* Klik menu ka hiji bagian: buka otomatis accordion
+           kahiji di bagian éta, sangkan eusina langsung
+           katingali — lain ngan judulna nu katutup. */
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener("click", function () {
+            var id = a.getAttribute("href").slice(1);
+            if (!id) return;
+            var sec = document.getElementById(id);
+            if (!sec) return;
+            setTimeout(function () {
+              var first = sec.querySelector(".r-item:not(.off)");
+              if (first && !first.classList.contains("open")) {
+                first.classList.add("open");
+                var h = first.querySelector(".r-head");
+                if (h) h.setAttribute("aria-expanded", "true");
+              }
+            }, 350);
+          });
+        });
         /* Tombol kembali ke atas: muncul setelah scroll ke bawah */
         var toTopBtn = document.getElementById("toTop");
         if (toTopBtn) {
