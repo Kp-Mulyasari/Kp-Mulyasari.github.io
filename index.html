@@ -173,6 +173,19 @@
         margin: 0 0 8px; font-weight: 700;
       }
       .sec-lead { color: var(--muted); max-width: 44rem; margin: 0 0 26px; }
+      /* Warna masing-masing bagian sangkan gampang dibédakeun:
+         Riwayat Saldo = biru, Donasi = oranye (sarua jeung
+         tanda donasi di sheet), Daftar Pembayaran = héjo
+         (sarua jeung tanda Lunas di sheet). */
+      #kas h2 { color: #7fb3ff; }
+      #donasi h2 { color: #ef8f3a; }
+      #pembayaran h2 { color: #7bc98f; }
+      #kas .r-item { border-left: 4px solid #7fb3ff; }
+      #donasi .r-item { border-left: 4px solid #ef8f3a; }
+      #pembayaran .r-item { border-left: 4px solid #4cc26a; }
+      #kas .r-month { color: #7fb3ff; }
+      #donasi .r-month { color: #ef8f3a; }
+      #pembayaran .r-month { color: #7bc98f; }
       h3 { font-size: 1.08rem; margin: 0 0 6px; font-weight: 800; }
 
       /* Kas snapshot */
