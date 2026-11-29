@@ -91,6 +91,8 @@
         white-space: nowrap;
       }
       .hero-period { color: #a9cdb2; font-size: .92rem; margin: 0 0 22px; }
+      .hero-note { font-style: italic; color: #dcefe0; font-size: .92rem; margin: 0 0 22px; max-width: 34rem; }
+      .hero-note a { color: #fff; font-weight: 700; }
       .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
       .btn {
         display: inline-flex; align-items: center; gap: 9px;
@@ -385,6 +387,7 @@
                 </button>
                 <div class="menu-drop" id="menuDrop" role="menu">
                   <a href="#kas" role="menuitem">Keadaan Kas</a>
+                  <a href="#donasi" role="menuitem">Donasi</a>
                   <a href="#buka-file" role="menuitem">Cara Buka File</a>
                   <a href="#ketentuan" role="menuitem">Ketentuan</a>
                   <a href="#dana" role="menuitem">Penggunaan Dana</a>
@@ -393,6 +396,7 @@
               </div>
               <a class="btn btn-ghost" href="#ketentuan">Ketentuan</a>
             </div>
+            <p class="hero-note"><em>Website ini hanya menampilkan ringkasan. Data detail bisa dilihat melalui <a href="https://docs.google.com/spreadsheets/d/18tvUlsYDDKFqIQ8cimhBJ4qN0cmLTbvnyRjzbzwC1-U" target="_blank" rel="noopener">Sheet</a>.</em></p>
           </div>
           <img class="hero-img" src="assets/suasana-mulyasari.webp" alt="Ilustrasi suasana Kp. Mulyasari: rumah warga, masjid, dan sawah pada sore hari" width="1920" height="1280" />
         </div>
@@ -419,6 +423,7 @@
       <div class="wrap">
         <a href="#atas" class="toc-top">&uarr; Atas</a>
         <a href="#kas">Keadaan Kas</a>
+        <a href="#donasi">Donasi</a>
         <a href="#buka-file">Cara Buka File</a>
         <a href="#ketentuan">Ketentuan</a>
         <a href="#dana">Penggunaan Dana</a>
@@ -457,6 +462,18 @@
           <div class="r-list" id="riwayatList"></div>
         </div>
         <p class="snapshot-note" id="kasStatus">Angka di atas dibaca langsung dari tab Rekapan Bulanan pada file iuran setiap halaman ini dibuka.</p>
+      </section>
+
+      <!-- ================= DONASI ================= -->
+      <section id="donasi">
+        <h2>Donasi</h2>
+        <p class="sec-lead">Ringkasan yang berdonasi.</p>
+        <div class="r-list" id="donasiList">
+          <div class="r-item off">
+            <div class="r-head"><span class="r-month">Memuat ringkasan donasi&hellip;</span></div>
+          </div>
+        </div>
+        <p class="snapshot-note" id="donasiStatus">Ringkasan donasi dibaca langsung dari tab Penagihan pada file iuran setiap halaman ini dibuka.</p>
       </section>
 
       <!-- ================= HITUNG ================= -->
@@ -870,6 +887,115 @@
               }
             })
             .catch(function () { if (timer) clearTimeout(timer); fail(); });
+        })();
+
+        /* Donasi: ringkasan per bulan, dibaca dari tab Penagihan.
+           Cara nulis di sheet (supaya web bisa maca otomatis):
+           baris donasi ditulis ngaranna ditambah tanda donasi,
+           contona "Jamal+Donasi" atawa "Jamal Donasi", jeung
+           "Donasi Kolektif Panen" keur donasi kolektif.
+           Warna oranye di sheet teu kabaca ku web, jadi tanda
+           dina ngaran ieu nu jadi patokan.
+           Nu ditampilkeun di web ngan: jumlah orang Donasi,
+           baris "Donasi Kolektif Panen" (tanpa nominalna), jeung
+           total donasi bulan éta. Ngaran perorangan jeung
+           nominal per orang teu ditampilkeun.
+           Ngan bulan nu aya donasina nu muncul; bulan tanpa
+           donasi dilewatkeun. */
+        (function loadDonasi() {
+          var listEl = document.getElementById("donasiList");
+          var statusEl = document.getElementById("donasiStatus");
+          if (!listEl) return;
+          function titleCase(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+          function monthTitle(up) {
+            var parts = up.trim().split(/\s+/);
+            if (parts.length < 2) return up;
+            return titleCase(parts[0]) + " " + parts[1];
+          }
+          function renderEmpty(msg) {
+            listEl.innerHTML = "";
+            var item = document.createElement("div");
+            item.className = "r-item off";
+            var head = document.createElement("div");
+            head.className = "r-head";
+            var m = document.createElement("span");
+            m.className = "r-month"; m.textContent = msg;
+            head.appendChild(m);
+            item.appendChild(head);
+            listEl.appendChild(item);
+          }
+          function render(data) {
+            listEl.innerHTML = "";
+            var shown = 0;
+            BULAN_LIST.forEach(function (nama) {
+              var d = data[nama];
+              if (!d || (d.count === 0 && !d.kolektif && d.total <= 0)) return;
+              shown++;
+              var item = document.createElement("div");
+              item.className = "r-item";
+              var head = document.createElement("div");
+              head.className = "r-head";
+              var m = document.createElement("span");
+              m.className = "r-month"; m.textContent = "Donasi " + nama;
+              head.appendChild(m);
+              item.appendChild(head);
+              var detail = document.createElement("div");
+              detail.className = "r-detail";
+              detail.style.display = "block";
+              function kvRow(label, value) {
+                var row = document.createElement("div");
+                row.className = "kv";
+                var l = document.createElement("span"); l.textContent = label;
+                var b = document.createElement("b"); b.textContent = value;
+                row.appendChild(l); row.appendChild(b);
+                detail.appendChild(row);
+              }
+              if (d.count > 0) kvRow("Orang Donasi", d.count + " orang Donasi");
+              if (d.kolektif) kvRow("Donasi Kolektif Panen", "");
+              kvRow("Jumlah", rpFull(d.total));
+              item.appendChild(detail);
+              listEl.appendChild(item);
+            });
+            if (shown === 0) renderEmpty("Belum ada donasi.");
+          }
+          if (!window.fetch) { renderEmpty("Belum ada donasi."); return; }
+          var url = "https://docs.google.com/spreadsheets/d/18tvUlsYDDKFqIQ8cimhBJ4qN0cmLTbvnyRjzbzwC1-U/gviz/tq?tqx=out:json&sheet=Penagihan";
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+          fetch(url, ctrl ? { signal: ctrl.signal } : {})
+            .then(function (res) { if (!res.ok) throw new Error("http " + res.status); return res.text(); })
+            .then(function (text) {
+              if (timer) clearTimeout(timer);
+              var json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+              var rows = (json.table && json.table.rows) || [];
+              function cell(r, i) { var c = r.c && r.c[i]; return c ? c.v : null; }
+              /* Blok kahiji nyaéta November 2026 (judulna aya dina
+                 label kolom A); blok salajengna ditandaan ku baris
+                 judul bulan, contona "DESEMBER 2026". */
+              var current = "November 2026";
+              var data = {};
+              function ensure(m) { if (!data[m]) data[m] = { count: 0, total: 0, kolektif: false }; return data[m]; }
+              rows.forEach(function (r) {
+                var a = cell(r, 0);
+                var nama = cell(r, 1);
+                if (typeof a === "string") {
+                  var t = a.trim();
+                  if (/^(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) \d{4}$/i.test(t)) { current = monthTitle(t); return; }
+                  if (/^JUMLAH /.test(t)) return;
+                }
+                if (typeof nama !== "string") return;
+                if (!/donasi/i.test(nama)) return;
+                var nominal = cell(r, 2);
+                var amount = (typeof nominal === "number") ? nominal : 0;
+                var d = ensure(current);
+                d.total += amount;
+                if (/kolektif/i.test(nama) && /panen/i.test(nama)) { d.kolektif = true; }
+                else { d.count += 1; }
+              });
+              render(data);
+              if (statusEl) statusEl.textContent = "Ringkasan donasi di atas dibaca langsung dari tab Penagihan pada file iuran — data detail ada di file iuran, buka lewat tombol \u201CBuka File Iuran\u201D di atas.";
+            })
+            .catch(function () { if (timer) clearTimeout(timer); renderEmpty("Belum ada donasi."); });
         })();
 
         /* Kalkulator iuran sekaligus */
