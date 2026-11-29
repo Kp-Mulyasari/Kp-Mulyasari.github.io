@@ -106,6 +106,27 @@
       .btn-ghost { border-color: rgba(255,255,255,.45); color: #fff; background: transparent; }
       .btn-ghost:hover { border-color: #fff; }
       .menu-wrap { position: relative; display: inline-flex; }
+      /* Bar MENU + Ketentuan mentok di luhur layar pas di-scroll:
+         tetep di tempatna di hero, pas ngagulung ka handap
+         nempel di luhur (position: fixed via class .stuck). */
+      .hero-cta.stuck {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+        background: #0e2e1a; padding: 10px 20px; margin-bottom: 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,.45);
+      }
+      .hero-cta.stuck .menu-wrap .menu-drop { left: auto; right: 0; }
+      /* Pas mentok: ngan MENU jeung Ketentuan nu nempel,
+         Buka File Iuran (tombol emas) milu kagulung (disumputkeun
+         pas mentok, muncul deui pas balik ka luhur). */
+      .hero-cta.stuck .btn-gold { display: none; }
+      /* Kotak MENU jeung Ketentuan sarua gedéna. */
+      .hero-cta .menu-wrap, .hero-cta > .btn-ghost { flex: 1 1 0; min-width: 0; }
+      .hero-cta .menu-wrap .btn, .hero-cta > .btn-ghost { width: 100%; justify-content: center; }
+      .hero-cta.stuck .menu-wrap, .hero-cta.stuck > .btn-ghost { flex: 1 1 0; min-width: 0; }
+      /* Pas mentok: MENU pindah ka katuhu, tukeuran posisi
+         jeung Ketentuan (Ketentuan ka kénca, MENU ka katuhu). */
+      .hero-cta.stuck > .btn-ghost { order: 2; }
+      .hero-cta.stuck .menu-wrap { order: 3; }
       .menu-drop {
         display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 40;
         min-width: 240px; background: var(--surface); border: 1px solid var(--line);
@@ -439,19 +460,6 @@
         </div>
       </div>
     </header>
-
-    <nav class="toc" aria-label="Isi halaman">
-      <div class="wrap">
-        <a href="#atas" class="toc-top">&uarr; Atas</a>
-        <a href="#kas">Keadaan Kas</a>
-        <a href="#donasi">Donasi</a>
-        <a href="#pembayaran">Daftar Pembayaran</a>
-        <a href="#buka-file">Cara Buka File Iuran (Sheet)</a>
-        <a href="#ketentuan">Ketentuan</a>
-        <a href="#dana">Penggunaan Dana</a>
-        <a href="#pengurus">Struktur Pengurus</a>
-      </div>
-    </nav>
 
     <main class="wrap">
 
@@ -1240,6 +1248,36 @@
             }, 350);
           });
         });
+        /* Bar MENU + Ketentuan mentok di luhur pas di-scroll:
+           pas ngagulung ngaliwatan posisi aslina, bar na jadi
+           fixed di luhur layar; pas balik ka luhur, balik deui
+           ka tempatna. Spacer nyegah halaman loncat. */
+        var heroCta = document.querySelector(".hero-cta");
+        if (heroCta) {
+          var ctaTop = heroCta.getBoundingClientRect().top + window.scrollY;
+          var ctaSpacer = document.createElement("div");
+          ctaSpacer.style.display = "none";
+          heroCta.parentNode.insertBefore(ctaSpacer, heroCta);
+          function updateCta() {
+            if (window.scrollY > ctaTop) {
+              if (!heroCta.classList.contains("stuck")) {
+                ctaSpacer.style.display = "block";
+                ctaSpacer.style.height = heroCta.offsetHeight + "px";
+                heroCta.classList.add("stuck");
+              }
+            } else {
+              heroCta.classList.remove("stuck");
+              ctaSpacer.style.display = "none";
+            }
+          }
+          window.addEventListener("scroll", updateCta, { passive: true });
+          window.addEventListener("resize", function () {
+            if (!heroCta.classList.contains("stuck")) {
+              ctaTop = heroCta.getBoundingClientRect().top + window.scrollY;
+            }
+          });
+          updateCta();
+        }
         /* Tombol kembali ke atas: muncul setelah scroll ke bawah */
         var toTopBtn = document.getElementById("toTop");
         if (toTopBtn) {
