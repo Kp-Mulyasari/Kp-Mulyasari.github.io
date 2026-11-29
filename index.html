@@ -468,7 +468,7 @@
         </div>
         <div class="riwayat">
           <h3>Riwayat Saldo per Bulan</h3>
-          <p class="r-lead">Ketuk bulan yang sudah ada kegiatannya untuk melihat rincian bulan itu. Bulan yang tampil pudar berarti belum ada pembayaran maupun pengeluaran, jadi belum bisa dibuka dan belum menampilkan angka saldo.</p>
+          <p class="r-lead">Ketuk bulan untuk melihat rincian bulan itu. Bulan yang belum ada pembayaran maupun pengeluaran tidak ditampilkan.</p>
           <div class="r-list" id="riwayatList"></div>
         </div>
         <p class="snapshot-note" id="kasStatus">Angka di atas dibaca langsung dari tab Rekapan Bulanan pada file iuran setiap halaman ini dibuka.</p>
@@ -772,11 +772,12 @@
         }
         requestAnimationFrame(function () { setTimeout(renderKas, 150); });
 
-        /* Riwayat saldo per bulan. Bulan yang sudah ada pembayaran
-           (total iuran > 0) ATAU pengeluaran (> 0) bisa diketuk untuk
-           membuka rinciannya. Bulan tanpa kegiatan tampil pudar, tidak
-           bisa diketuk, dan tidak menampilkan angka saldo. Data awal kosong (belum ada pembayaran tercatat) dan
-           diganti data terbaru dari Rekapan bila file terjangkau. */
+        /* Riwayat saldo per bulan. Ngan bulan nu geus aya
+           pembayaran (total iuran > 0) ATAU pengeluaran (> 0)
+           nu ditampilkeun; bulan tanpa kegiatan dilewatkeun,
+           sarua jeung Donasi jeung Daftar Pembayaran. Data awal
+           kosong (belum ada pembayaran tercatat) dan diganti
+           data terbaru dari Rekapan bila file terjangkau. */
         var BULAN_LIST = ["November 2026", "Desember 2026", "Januari 2027", "Februari 2027", "Maret 2027", "April 2027", "Mei 2027", "Juni 2027", "Juli 2027", "Agustus 2027", "September 2027", "Oktober 2027", "November 2027", "Desember 2027"];
         var riwayatData = {};
         var riwayatList = document.getElementById("riwayatList");
@@ -784,6 +785,7 @@
           if (!riwayatList) return;
           riwayatList.innerHTML = "";
           var prevSaldo = 0;
+          var shown = 0;
           BULAN_LIST.forEach(function (nama) {
             var d = riwayatData[nama];
             var saldo = null;
@@ -792,9 +794,11 @@
               prevSaldo = saldo;
             }
             var aktif = !!d && (d.total > 0 || d.keluar > 0);
+            if (!aktif) return;
+            shown++;
             var item = document.createElement("div");
-            item.className = "r-item" + (aktif ? "" : " off");
-            if (aktif) {
+            item.className = "r-item";
+            {
               var head = document.createElement("button");
               head.type = "button";
               head.className = "r-head";
@@ -828,18 +832,20 @@
               });
               item.appendChild(head);
               item.appendChild(detail);
-            } else {
-              var headOff = document.createElement("div");
-              headOff.className = "r-head";
-              var mOff = document.createElement("span");
-              mOff.className = "r-month"; mOff.textContent = nama;
-              var st = document.createElement("span");
-              st.className = "r-status"; st.textContent = "Belum ada pembayaran";
-              headOff.appendChild(mOff); headOff.appendChild(st);
-              item.appendChild(headOff);
             }
             riwayatList.appendChild(item);
           });
+          if (shown === 0) {
+            var empty = document.createElement("div");
+            empty.className = "r-item off";
+            var eHead = document.createElement("div");
+            eHead.className = "r-head";
+            var eM = document.createElement("span");
+            eM.className = "r-month"; eM.textContent = "Belum ada pembayaran.";
+            eHead.appendChild(eM);
+            empty.appendChild(eHead);
+            riwayatList.appendChild(empty);
+          }
         }
         renderRiwayat();
 
