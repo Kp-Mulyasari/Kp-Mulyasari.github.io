@@ -1093,13 +1093,18 @@
                 /* Daftar pembayaran: tampilkeun persis siga di
                    sheet — ngaran jeung nominalna teu dirobah,
                    kaasup tanda "+Donasi" jeung baris
-                   "Donasi Kolektif Panen". Baris "Lunas" (bayar
-                   sakaligus) ditampilkeun kalawan tulisan Lunas. */
-                if (amount > 0) {
+                   "Donasi Kolektif Panen". Baris "Lunas" dideteksi
+                   heula (tina kolom Nama ATAWA kolom Nominal,
+                   huruf gedé/leutik teu masalah) — sanajan
+                   nominalna otomatis Rp5.000 tina rumus sheet,
+                   lamun ngaranna ngandung "Lunas" tetep
+                   ditampilkeun salaku Lunas, lain Rp5.000. */
+                var isLunas = /lunas/i.test(nama) || (typeof nominal === "string" && /lunas/i.test(nominal));
+                if (isLunas) {
+                  d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: null });
+                } else if (amount > 0) {
                   d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: amount });
                   d.payTotal += amount;
-                } else if (/lunas/i.test(nama)) {
-                  d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: null });
                 }
                 if (!/donasi/i.test(nama)) return;
                 d.total += amount;
