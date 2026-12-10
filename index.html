@@ -450,12 +450,12 @@
             <div class="lbl">Iuran per bulan, untuk setiap keluarga (KK)</div>
           </div>
           <div class="hstat">
-            <div class="num">&plusmn; Rp1.000.000</div>
-            <div class="lbl">Perkiraan santunan untuk setiap warga yang meninggal</div>
+            <div class="num">Rp500.000</div>
+            <div class="lbl">Santunan tetap untuk setiap warga yang meninggal</div>
           </div>
           <div class="hstat">
-            <div class="num">Rp3.000.000</div>
-            <div class="lbl">Target dana cadangan (3&times; santunan)</div>
+            <div class="num">Menumpuk Terus</div>
+            <div class="lbl">Saldo kas hanya digunakan untuk santunan kematian</div>
           </div>
         </div>
       </div>
@@ -471,18 +471,13 @@
           <div class="card">
             <p class="k-label">Saldo Kas Saat Ini &mdash; <span id="kasMonth">November 2026</span></p>
             <p class="k-big" id="kasSaldo">Rp0</p>
-            <p class="k-sub">Menuju target dana cadangan sebesar <span id="kasTargetText">Rp3.000.000</span>:</p>
-            <div class="progress" id="kasProgress" role="img" aria-label="Saldo Rp0 dari target Rp3.000.000, tercapai 0%">
-              <div id="progressFill"></div>
-            </div>
-            <div class="progress-meta"><span id="kasCollected">Rp0 terkumpul</span><span id="kasPercent">0% dari target</span></div>
+            <p class="k-sub">Saldo kas menumpuk terus-menerus dan hanya digunakan untuk santunan kematian sebesar Rp500.000 per orang.</p>
           </div>
           <div class="card">
             <p class="k-label">Rincian Ketentuan Kas</p>
             <div class="kv"><span>Iuran per KK per bulan</span><b id="kasIuran">Rp5.000</b></div>
             <div class="kv"><span>Biaya Pengurus</span><b id="kasBiaya">25% dari total iuran</b></div>
-            <div class="kv"><span>Perkiraan santunan per kejadian</span><b id="kasSantunan">&plusmn; Rp1.000.000</b></div>
-            <div class="kv"><span>Target dana cadangan</span><b id="kasTarget">Rp3.000.000</b></div>
+            <div class="kv"><span>Santunan per orang</span><b id="kasSantunan">Rp500.000</b></div>
             <div class="kv"><span>Pengeluaran bulan tanpa kejadian &amp; keperluan lain</span><b>Rp0</b></div>
           </div>
         </div>
@@ -594,22 +589,22 @@
           <div class="dana">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
             <h3>Santunan Kematian</h3>
-            <p>Santunan diberikan untuk setiap warga yang meninggal, perkiraannya <b>&plusmn; Rp1.000.000</b>. Besarannya bersifat perkiraan sementara dan mengikuti harga perangkat kematian (kain kafan dan perlengkapan pemakaman) pada saat dibutuhkan, sehingga dapat berbeda setiap bulan.</p>
+            <p>Santunan diberikan untuk setiap warga yang meninggal sebesar <b>Rp500.000</b>, bersifat tetap.</p>
           </div>
           <div class="dana">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div>
-            <h3>Dana Cadangan</h3>
-            <p>Saldo kas dibiarkan menumpuk hingga mencapai target cadangan <b>Rp3.000.000</b> (3&times; santunan), agar kas selalu siap kapan pun ada warga yang meninggal.</p>
+            <h3>Saldo Menumpuk Terus</h3>
+            <p>Saldo kas dibiarkan menumpuk terus-menerus tanpa target, agar kas selalu siap kapan pun ada warga yang meninggal.</p>
           </div>
           <div class="dana">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M15.5 4.13a3.5 3.5 0 0 1 0 6.74"/></svg></div>
-            <h3>Keperluan Masyarakat</h3>
-            <p>Jika dana cadangan sudah mencapai target, hanya kelebihan di atas target yang dapat dipakai untuk keperluan masyarakat &mdash; pembangunan (kursi, tenda, cat masjid) atau administrasi (buku, pulpen) &mdash; dan selalu melalui musyawarah terlebih dahulu: <b>musyawarah kecil</b> (Ketua dan pengurus) untuk pembelian biasa, <b>musyawarah besar</b> (mengundang seluruh warga RT 01 dan RT 02) untuk pembelian besar seperti tenda.</p>
+            <h3>Hanya untuk Santunan</h3>
+            <p>Saldo kas hanya digunakan untuk santunan kematian, tidak digunakan untuk keperluan lain.</p>
           </div>
         </div>
         <div class="talangan">
           <h3>Dana Talangan</h3>
-          <p>Apabila kas kekurangan (minus), kekurangan itu ditutup sementara dengan dana talangan dari <b>Bpk. Gopur</b> selaku Bendahara dan Pemberi Talangan Utama. Talangan dicatat sebagai hutang pada tab Dana Talangan dan dibayar kembali dari sisa kas bulan berikutnya &mdash; talangan bukan sumbangan.</p>
+          <p>Apabila kas kekurangan (minus), kekurangan itu ditutup sementara dengan dana talangan dari <b>Purwanto</b> selaku Bendahara dan Pemberi Talangan Utama. Talangan dicatat sebagai hutang pada tab Dana Talangan dan dibayar kembali dari sisa kas bulan berikutnya &mdash; talangan bukan sumbangan.</p>
         </div>
       </section>
 
@@ -620,15 +615,15 @@
         <div class="org">
           <div class="org-card wide">
             <p class="role">PENASEHAT &mdash; di luar garis komando</p>
-            <p class="names">Bpk. Imam &nbsp;&middot;&nbsp; Bpk. Wisa</p>
+            <p class="names">Ust. Hilman &nbsp;&middot;&nbsp; Bpk. Wisa</p>
           </div>
           <div class="org-card org-lead">
             <p class="role">KETUA</p>
-            <p class="names">Bpk. Edi</p>
+            <p class="names">Edi Sonjaya</p>
           </div>
           <div class="org-card">
             <p class="role">WAKIL KETUA</p>
-            <p class="names">Bpk. Toto</p>
+            <p class="names">Sarwanto</p>
           </div>
           <div class="org-card">
             <p class="role">SEKRETARIS</p>
@@ -637,7 +632,7 @@
           </div>
           <div class="org-card">
             <p class="role">BENDAHARA</p>
-            <p class="names">Bpk. Gopur</p>
+            <p class="names">Purwanto</p>
             <p class="note">Merangkap Pemberi Talangan Utama apabila kas kekurangan.</p>
           </div>
           <div class="org-card">
@@ -653,7 +648,7 @@
           <div class="org-card wide">
             <p class="role">BADAN PENGAWAS &mdash; menyaksikan perhitungan uang dan musyawarah</p>
             <div class="pengawas-list">
-              <div><span>Pengawas 1</span>Waya</div>
+              <div><span>Pengawas 1</span>Waya Samsudin</div>
               <div><span>Pengawas 2</span>Bpk. Karyani (Obay)</div>
               <div><span>Pengawas 3</span>Cepi</div>
               <div><span>Pengawas 4</span>Romansyah</div>
@@ -753,33 +748,25 @@
            file iuran lewat umpan data publik Google Sheets (gratis, tanpa
            kunci). Nilai awal di bawah adalah potret terakhir yang tercatat
            (November 2026) dan tetap ditampilkan bila file tidak terjangkau. */
-        var KAS = { saldo: 0, target: 3000000, iuran: 5000, biaya: 0.25, santunan: 1000000, bulan: "November 2026" };
-        var fill = document.getElementById("progressFill");
+        var KAS = { saldo: 311250, iuran: 5000, biaya: 0.25, santunan: 500000, bulan: "November 2026" };
         function rpFull(n) { return "Rp" + Math.round(n).toLocaleString("id-ID"); }
         function pctText(x) { return x.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%"; }
         function renderKas() {
-          var pct = KAS.target > 0 ? (KAS.saldo / KAS.target) * 100 : 0;
           var saldoEl = document.getElementById("kasSaldo");
           if (saldoEl) saldoEl.textContent = rpFull(KAS.saldo);
           var monthEl = document.getElementById("kasMonth");
           if (monthEl && KAS.bulan) monthEl.textContent = KAS.bulan;
-          var targetText = document.getElementById("kasTargetText");
           if (targetText) targetText.textContent = rpFull(KAS.target);
-          var collected = document.getElementById("kasCollected");
           if (collected) collected.textContent = rpFull(KAS.saldo) + " terkumpul";
-          var percent = document.getElementById("kasPercent");
           if (percent) percent.textContent = pctText(pct) + " dari target";
-          var prog = document.getElementById("kasProgress");
           if (prog) prog.setAttribute("aria-label", "Saldo " + rpFull(KAS.saldo) + " dari target " + rpFull(KAS.target) + ", tercapai " + pctText(pct));
           var kvI = document.getElementById("kasIuran");
           if (kvI) kvI.textContent = rpFull(KAS.iuran);
           var kvB = document.getElementById("kasBiaya");
           if (kvB) kvB.textContent = pctText(KAS.biaya * 100) + " dari total iuran";
           var kvS = document.getElementById("kasSantunan");
-          if (kvS) kvS.textContent = "\u00B1 " + rpFull(KAS.santunan);
-          var kvT = document.getElementById("kasTarget");
+          if (kvS) kvS.textContent = rpFull(KAS.santunan);
           if (kvT) kvT.textContent = rpFull(KAS.target);
-          if (fill) fill.style.width = Math.min(pct, 100) + "%";
         }
         requestAnimationFrame(function () { setTimeout(renderKas, 150); });
 
@@ -882,10 +869,9 @@
                 if (typeof label !== "string") return;
                 var val = cell(r, 1);
                 if (label.indexOf("Saldo Kas Saat Ini") === 0 && typeof val === "number") { KAS.saldo = val; found = true; }
-                else if (label.indexOf("Dana Cadangan Target") === 0 && typeof val === "number") { KAS.target = val; }
                 else if (label.indexOf("Iuran per Keluarga") === 0 && typeof val === "number") { KAS.iuran = val; }
                 else if (label.indexOf("Biaya Pengurus") === 0 && typeof val === "number") { KAS.biaya = val; }
-                else if (label.indexOf("Perkiraan santunan") === 0 && typeof val === "number") { KAS.santunan = val; }
+                else if (label.indexOf("Santunan per orang") === 0 && typeof val === "number") { KAS.santunan = val; }
                 else if (label === "Bulan") { inMonths = true; }
                 else if (inMonths) {
                   /* Hanya baris bulan asli yang boleh jadi label: nama bulan
