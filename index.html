@@ -476,7 +476,7 @@
           <div class="card">
             <p class="k-label">Rincian Ketentuan Kas</p>
             <div class="kv"><span>Iuran per KK per bulan</span><b id="kasIuran">Rp5.000</b></div>
-            <div class="kv"><span>Biaya Pengurus</span><b id="kasBiaya">25% dari total iuran</b></div>
+            <div class="kv"><span>Biaya Koordinator & Pelaksana</span><b id="kasBiaya">25% dari total iuran</b></div>
             <div class="kv"><span>Santunan per orang</span><b id="kasSantunan">Rp500.000</b></div>
             <div class="kv"><span>Pengeluaran bulan tanpa kejadian &amp; keperluan lain</span><b>Rp0</b></div>
           </div>
@@ -756,17 +756,12 @@
           if (saldoEl) saldoEl.textContent = rpFull(KAS.saldo);
           var monthEl = document.getElementById("kasMonth");
           if (monthEl && KAS.bulan) monthEl.textContent = KAS.bulan;
-          if (targetText) targetText.textContent = rpFull(KAS.target);
-          if (collected) collected.textContent = rpFull(KAS.saldo) + " terkumpul";
-          if (percent) percent.textContent = pctText(pct) + " dari target";
-          if (prog) prog.setAttribute("aria-label", "Saldo " + rpFull(KAS.saldo) + " dari target " + rpFull(KAS.target) + ", tercapai " + pctText(pct));
           var kvI = document.getElementById("kasIuran");
           if (kvI) kvI.textContent = rpFull(KAS.iuran);
           var kvB = document.getElementById("kasBiaya");
           if (kvB) kvB.textContent = pctText(KAS.biaya * 100) + " dari total iuran";
           var kvS = document.getElementById("kasSantunan");
           if (kvS) kvS.textContent = rpFull(KAS.santunan);
-          if (kvT) kvT.textContent = rpFull(KAS.target);
         }
         requestAnimationFrame(function () { setTimeout(renderKas, 150); });
 
@@ -821,7 +816,7 @@
               }
               kvRow("Jumlah yang membayar", d.mayar.toLocaleString("id-ID") + " KK");
               kvRow("Total iuran masuk", rpFull(d.total));
-              kvRow("Biaya pengurus (25%)", "\u2212 " + rpFull(d.biaya));
+              kvRow("Biaya koordinator & pelaksana (25%)", "\u2212 " + rpFull(d.biaya));
               kvRow("Pengeluaran", d.keluar > 0 ? "\u2212 " + rpFull(d.keluar) : rpFull(0));
               kvRow("Saldo kas akhir bulan", rpFull(saldo));
               head.addEventListener("click", function () {
@@ -870,7 +865,7 @@
                 var val = cell(r, 1);
                 if (label.indexOf("Saldo Kas Saat Ini") === 0 && typeof val === "number") { KAS.saldo = val; found = true; }
                 else if (label.indexOf("Iuran per Keluarga") === 0 && typeof val === "number") { KAS.iuran = val; }
-                else if (label.indexOf("Biaya Pengurus") === 0 && typeof val === "number") { KAS.biaya = val; }
+                else if (label.indexOf("Biaya Koordinator & Pelaksana") === 0 && typeof val === "number") { KAS.biaya = val; }
                 else if (label.indexOf("Santunan per orang") === 0 && typeof val === "number") { KAS.santunan = val; }
                 else if (label === "Bulan") { inMonths = true; }
                 else if (inMonths) {
