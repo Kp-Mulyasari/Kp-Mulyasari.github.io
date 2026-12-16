@@ -1097,8 +1097,8 @@
               var data = {};
               function ensure(m) { if (!data[m]) data[m] = { count: 0, total: 0, kolektif: false, rows: [], payTotal: 0 }; return data[m]; }
               rows.forEach(function (r) {
-                var a = cell(r, 0);
-                var nama = cell(r, 1);
+                var a = cell(r, 1);
+                var nama = cell(r, 2);
                 if (typeof a === "string") {
                   var t = a.trim();
                   if (/^(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) \d{4}$/i.test(t)) { current = monthTitle(t); return; }
@@ -1116,7 +1116,9 @@
                   if (mi >= 0 && mi < BULAN_LIST.length - 1) current = BULAN_LIST[mi + 1];
                   return;
                 }
-                var nominal = cell(r, 2);
+                var nominal = cell(r, 3);
+                var donasi = cell(r, 4);
+                var donasiAmount = (typeof donasi === "number") ? donasi : (typeof donasi === "string" ? (parseInt(donasi.replace(/[^0-9]/g, ""), 10) || 0) : 0);
                 var amount = (typeof nominal === "number") ? nominal : 0;
                 var isKolektif = /kolektif/i.test(nama) && /panen/i.test(nama);
                 var d = ensure(current);
@@ -1132,12 +1134,13 @@
                 var isLunas = /lunas/i.test(nama) || (typeof nominal === "string" && /lunas/i.test(nominal));
                 if (isLunas) {
                   d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: null });
+                  if (amount > 0) d.payTotal += amount;
                 } else if (amount > 0) {
                   d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: amount });
                   d.payTotal += amount;
                 }
-                if (!/donasi/i.test(nama)) return;
-                d.total += amount;
+                if (donasiAmount <= 0) return;
+                d.total += donasiAmount;
                 if (isKolektif) { d.kolektif = true; }
                 else { d.count += 1; }
               });
