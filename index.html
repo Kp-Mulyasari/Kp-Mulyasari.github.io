@@ -794,7 +794,7 @@
               var m = document.createElement("span");
               m.className = "r-month"; m.textContent = nama;
               var s = document.createElement("span");
-              s.className = "r-saldo"; s.textContent = rpFull(d.total - d.biaya - d.keluar);
+              s.className = "r-saldo"; s.textContent = rpFull(saldo);
               var chev = document.createElement("span");
               chev.className = "r-chev"; chev.setAttribute("aria-hidden", "true");
               chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
@@ -814,6 +814,7 @@
               kvRow("Biaya koordinator & pelaksana (25%)", "\u2212 " + rpFull(d.biaya));
               kvRow("Pengeluaran", d.keluar > 0 ? "\u2212 " + rpFull(d.keluar) : rpFull(0));
               kvRow("Total Bulan Ini", rpFull(d.total - d.biaya - d.keluar));
+              kvRow("Saldo Kas Keseluruhan", rpFull(saldo));
               head.addEventListener("click", function () {
                 var open = item.classList.toggle("open");
                 head.setAttribute("aria-expanded", open ? "true" : "false");
