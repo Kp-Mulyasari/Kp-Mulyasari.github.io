@@ -1131,7 +1131,7 @@
                    nominalna otomatis Rp5.000 tina rumus sheet,
                    lamun ngaranna ngandung "Lunas" tetep
                    ditampilkeun salaku Lunas, lain Rp5.000. */
-                var isLunas = /lunas/i.test(nama) || (typeof nominal === "string" && /lunas/i.test(nominal));
+                var isLunas = amount === 0 && (/lunas/i.test(nama) || (typeof nominal === "string" && /lunas/i.test(nominal)));
                 if (isLunas) {
                   d.rows.push({ no: (typeof a === "number") ? a : (d.rows.length + 1), nama: nama, nominal: null });
                   if (amount > 0) d.payTotal += amount;
