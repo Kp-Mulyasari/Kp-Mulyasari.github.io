@@ -813,7 +813,7 @@
               kvRow("Total pemasukan", rpFull(d.total));
               kvRow("Biaya koordinator & pelaksana (25%)", "\u2212 " + rpFull(d.biaya));
               kvRow("Pengeluaran", d.keluar > 0 ? "\u2212 " + rpFull(d.keluar) : rpFull(0));
-              kvRow("Sisa bulan ini", rpFull(d.total - d.biaya - d.keluar));
+              kvRow("Total Bulan Ini", rpFull(d.total - d.biaya - d.keluar));
               head.addEventListener("click", function () {
                 var open = item.classList.toggle("open");
                 head.setAttribute("aria-expanded", open ? "true" : "false");
